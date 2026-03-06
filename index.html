@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Plataforma P★ - Elite de Estudos</title>
+    
+    <link rel="apple-touch-icon" href="https://img.icons8.com/ios-filled/512/FF0000/p.png"> 
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <style>
+        :root {
+            --primary-red: #ff3b30;
+            --bg-deep: #0a0a0c;
+            --card-glass: rgba(28, 28, 30, 0.9);
+            --text-silver: #e5e5e7;
+            --accent-blue: #0a84ff;
+            --success: #32d74b;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-silver);
+            margin: 0;
+            padding-bottom: 120px;
+            overflow-x: hidden;
+        }
+
+        /* Logo Premium Design */
+        .header-premium {
+            padding: 50px 20px 30px;
+            text-align: center;
+            background: linear-gradient(to bottom, #1c1c1e, var(--bg-deep));
+        }
+
+        .logo-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .star-icon {
+            position: absolute;
+            top: -15px;
+            right: -10px;
+            color: #fff;
+            font-size: 28px;
+            text-shadow: 0 0 15px rgba(255,255,255,0.6);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .p-brand {
+            font-size: 72px;
+            font-weight: 900;
+            color: var(--primary-red);
+            line-height: 1;
+            margin: 0;
+            filter: drop-shadow(0 0 10px rgba(255,59,48,0.3));
+        }
+
+        /* Estrutura de Navegação */
+        .container { max-width: 500px; margin: 0 auto; padding: 0 20px; }
+        .page { display: none; }
+        .page.active { display: block; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Cards Estilo iOS 17 */
+        .card-pro {
+            background: var(--card-glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 22px;
+            padding: 22px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .card-pro:active { transform: scale(0.96); background: rgba(255,255,255,0.05); }
+
+        /* Módulo de Questões */
+        .q-box {
+            background: #1c1c1e;
+            padding: 25px;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .banca-tag {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--accent-blue);
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .option-btn {
+            width: 100%;
+            padding: 20px;
+            margin-top: 12px;
+            border-radius: 18px;
+            border: 1px solid #3a3a3c;
+            background: #2c2c2e;
+            color: #fff;
+            font-size: 17px;
+            font-weight: 600;
+            text-align: left;
+            transition: 0.2s;
+        }
+
+        /* Gabarito Comentado */
+        .comment-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid var(--primary-red);
+        }
+
+        /* Floating Controls */
+        .dock {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(30, 30, 32, 0.9);
+            backdrop-filter: blur(15px);
+            padding: 15px 35px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 999;
+        }
+
+        #timer-display { font-family: 'SF Mono', monospace; font-size: 22px; font-weight: 700; color: #fff; }
+
+    </style>
+</head>
+<body>
+
+<div class="header-premium">
+    <div class="logo-wrapper">
+        <span class="star-icon">★</span>
+        <h1 class="p-brand">P</h1>
+    </div>
+    <p style="font-size: 12px; letter-spacing: 3px; opacity: 0.4; margin-top: 10px;">PREMIUM STUDY SYSTEM</p>
+</div>
+
+<div class="container">
+
+    <div id="page-cargos" class="page active">
+        <h2 style="font-size: 24px; margin-bottom: 25px;">Selecione sua Carreira</h2>
+        <div class="card-pro" onclick="loadSub('Policial')">
+            <h3>👮 Segurança Pública</h3>
+            <p style="opacity: 0.5; font-size: 14px;">Delegado, Agente, PRF e PM</p>
+        </div>
+        <div class="card-pro" onclick="loadSub('Administrativo')">
+            <h3>📂 Administrativo</h3>
+            <p style="opacity: 0.5; font-size: 14px;">Técnico, Analista e Gestão</p>
+        </div>
+        <div class="card-pro" onclick="loadSub('Tribunais')">
+            <h3>⚖️ Tribunais e Jurídica</h3>
+            <p style="opacity: 0.5; font-size: 14px;">Magistratura, MP e Analista Judiciário</p>
+        </div>
+    </div>
+
+    <div id="page-materias" class="page">
+        <h3 id="area-label" style="color: var(--accent-blue);">Área Selecionada</h3>
+        <div id="materias-list"></div>
+        <button onclick="show('page-cargos')" style="background:none; border:none; color:var(--primary-red); font-weight:bold; margin-top:20px;">← Voltar</button>
+    </div>
+
+    <div id="page-questoes" class="page">
+        <div class="q-box">
+            <span id="banca-info" class="banca-tag">CARREGANDO...</span>
+            <p id="pergunta-texto" style="font-size: 18px; line-height: 1.4; margin-bottom: 25px;"></p>
+            
+            <button class="option-btn" onclick="check(true)">Certo</button>
+            <button class="option-btn" onclick="check(false)">Errado</button>
+
+            <div id="gabarito-area" class="comment-box">
+                <strong id="status-ans" style="font-size: 18px; display: block; margin-bottom: 10px;"></strong>
+                <p id="comentario-p"></p>
+                <button onclick="prox()" style="width:100%; padding:15px; background:var(--accent-blue); color:white; border:none; border-radius:12px; font-weight:bold; margin-top:15px;">Próxima Questão</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="dock">
+    <div id="timer-display">25:00</div>
+    <button id="clockBtn" onclick="toggleT()" style="background:var(--primary-red); color:white; border:none; padding:10px 20px; border-radius:20px; font-weight:bold;">FOCO</button>
+</div>
+
+<script>
+    // BANCO DE DADOS ROBUSTO
+    const dbQuestoes = {
+        "Português": [
+            { b: "FGV", q: "Na frase 'A maioria dos alunos saíram', a concordância verbal é considerada aceitável (concordância atrativa)?", r: true, c: "Correto! Quando o sujeito é composto por expressão partitiva (maioria de, parte de) seguida de plural, o verbo pode ficar no singular ou ir para o plural." },
+            { b: "CEBRASPE", q: "A palavra 'excessivo' é grafada com 'XC' pelo mesmo motivo que 'exceção'?", r: true, c: "Exato. Ambas derivam de radicais que mantêm o dígrafo XC na língua portuguesa." },
+            { b: "FCC", q: "O acento grave em 'Fui à feira' é facultativo?", r: false, c: "Errado! Antes de substantivos femininos determinados, a crase é obrigatória. Ela só é facultativa antes de nomes próprios femininos ou pronomes possessivos femininos." }
+        ],
+        "Direito Administrativo": [
+            { b: "CEBRASPE", q: "A investidura em cargo público ocorre com a nomeação?", r: false, c: "Cuidado! A investidura ocorre com a POSSE. A nomeação é apenas um ato de chamamento." },
+            { b: "VUNESP", q: "O poder hierárquico permite que o superior avoque competências de seus subordinados, desde que de forma excepcional e motivada?", r: true, c: "Correto. A avocação é excepcional, temporária e exige motivação, fundamentada no poder hierárquico." },
+            { b: "FGV", q: "Empresas Públicas e Sociedades de Economia Mista possuem personalidade jurídica de direito público?", r: false, c: "Errado! Elas integram a Administração Indireta, mas possuem personalidade jurídica de DIREITO PRIVADO." }
+        ],
+        "Direito Penal": [
+            { b: "CEBRASPE", q: "O erro sobre os elementos do tipo exclui o dolo, mas permite a punição por crime culposo, se previsto em lei?", r: true, c: "Certinho! É a regra do Art. 20 do Código Penal." }
+        ]
+    };
+
+    let curSub = "";
+    let curIdx = 0;
+    let t;
+    let sec = 25 * 60;
+    let active = false;
+
+    function show(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function loadSub(area) {
+        document.getElementById('area-label').innerText = area;
+        const list = document.getElementById('materias-list');
+        list.innerHTML = "";
+        const mats = area === 'Policial' ? ["Português", "Direito Penal", "Direito Administrativo"] : ["Português", "Direito Administrativo"];
+        mats.forEach(m => {
+            list.innerHTML += `<div class="card-pro" onclick="startQ('${m}')"><h3>${m}</h3></div>`;
+        });
+        show('page-materias');
+    }
+
+    function startQ(m) {
+        curSub = m; curIdx = 0; prox(); show('page-questoes');
+    }
+
+    function prox() {
+        const qset = dbQuestoes[curSub] || dbQuestoes["Português"];
+        const q = qset[curIdx % qset.length];
+        document.getElementById('banca-info').innerText = `${q.b} • ${curSub.toUpperCase()}`;
+        document.getElementById('pergunta-texto').innerText = q.q;
+        document.getElementById('gabarito-area').style.display = "none";
+        document.getElementById('comentario-p').innerText = q.c;
+        curIdx++;
+    }
+
+    function check(user) {
+        const qset = dbQuestoes[curSub] || dbQuestoes["Português"];
+        const correct = qset[(curIdx-1) % qset.length].r;
+        const area = document.getElementById('gabarito-area');
+        area.style.display = "block";
+        if(user === correct) {
+            document.getElementById('status-ans').innerText = "✓ ACERTOU!";
+            document.getElementById('status-ans').style.color = "var(--success)";
+        } else {
+            document.getElementById('status-ans').innerText = "✕ ERROU!";
+            document.getElementById('status-ans').style.color = "var(--primary-red)";
+        }
+    }
+
+    function toggleT() {
+        if(active) { clearInterval(t); document.getElementById('clockBtn').innerText = "FOCO"; }
+        else {
+            t = setInterval(() => {
+                sec--;
+                let m = Math.floor(sec/60); let s = sec%60;
+                document.getElementById('timer-display').innerText = `${m}:${s<10?'0'+s:s}`;
+                if(sec<=0) clearInterval(t);
+            }, 1000);
+            document.getElementById('clockBtn').innerText = "PAUSA";
+        }
+        active = !active;
+    }
+</script>
+</body>
+</html>
